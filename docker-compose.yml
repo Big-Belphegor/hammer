@@ -1,0 +1,46 @@
+services:
+  webhook:
+    # 仅运行已构建/已加载的镜像，不在此处 build
+    image: webhook:v1.0.0
+
+    container_name: webhook
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+    ports:
+      - "${WEBHOOK_PORT:-8000}:8000"
+
+    # 容器内配置引用的 ${SERVICE_TOKEN}、${JENKINS_DEV_USER}、
+    # ${JENKINS_DEV_PASSWORD}、${WECOM_WEBHOOK} 由同目录 .env 注入。
+    env_file:
+      - .env
+
+    # 如需使用目标环境自己的配置，保留此挂载；目录下必须有 config.json。
+    volumes:
+      - ./config:/app/config:ro
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # 串行队列依赖单进程，不要 scale 此服务，也不要覆盖 command 增加 workers。
+    #
+    # Jenkins 跑在宿主机时，取消下面注释，并把 config 中的 baseUrl
+    # 改成 http://host.docker.internal:8080/...（Docker 20.10+）。
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"

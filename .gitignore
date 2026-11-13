@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.deps/
+vendor/
+.tmp/
+tmpwork*/
+wheelhouse/
+.pytest_cache/
+pytest-cache-files-*/
+tests/_tmp/
+.env
+*.egg-info/
+build/
+dist/

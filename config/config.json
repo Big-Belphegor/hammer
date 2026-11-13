@@ -1,0 +1,52 @@
+{
+  "server": {
+    "apiToken": "${SERVICE_TOKEN}",
+    "host": "0.0.0.0",
+    "port": 8000
+  },
+  "jenkins": {
+    "environments": {
+      "dev": {
+        "baseUrl": "http://192.168.31.90:8080/jenkins",
+        "username": "${JENKINS_DEV_USER}",
+        "password": "${JENKINS_DEV_PASSWORD}",
+        "crumbIssuer": true,
+        "verifySsl": true,
+        "connectTimeoutSeconds": 3,
+        "readTimeoutSeconds": 10
+      },
+      "stage": {
+        "baseUrl": "http://101.43.178.164:8080/jenkins",
+        "username": "${JENKINS_STAGE_USER}",
+        "password": "${JENKINS_STAGE_PASSWORD}",
+        "crumbIssuer": true,
+        "verifySsl": true,
+        "connectTimeoutSeconds": 3,
+        "readTimeoutSeconds": 10
+      },
+      "prod": {
+        "baseUrl": "https://jenkins.prod.internal",
+        "username": "",
+        "password": "",
+        "crumbIssuer": false,
+        "verifySsl": true,
+        "connectTimeoutSeconds": 3,
+        "readTimeoutSeconds": 10
+      }
+    }
+  },
+  "queue": {
+    "maxSize": 100,
+    "queueTimeoutSeconds": 60,
+    "buildTimeoutSeconds": 1800,
+    "pollIntervalSeconds": 3,
+    "consoleTailLines": 50,
+    "taskHistory": 500
+  },
+  "wecom": {
+    "enabled": true,
+    "webhook": "${WECOM_WEBHOOK}",
+    "timeoutSeconds": 3,
+    "retry": 1
+  }
+}
