@@ -8,7 +8,8 @@ WORKDIR /app
 
 COPY pyproject.toml README.md ./
 COPY app ./app
-RUN pip install --no-cache-dir .
+RUN pip install --upgrade pip -i https://pypi.tuna.tsinghua.edu.cn/simple
+RUN pip install --no-cache-dir . -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 COPY config ./config
 
